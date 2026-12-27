@@ -1,0 +1,99 @@
+# Step 11 – Implementing Persistent Network Isolation with nftables
+
+## Context (what I was doing)
+
+I wanted to use my Intel NUC as a Tailscale exit node while keeping my SOC lab on its own network. My MacBook needed to reach the internet through the NUC’s USB-tethered mobile connection. The Windows domain controller and client on `vmbr1` needed to communicate with each other without gaining the same route to the internet.
+
+## Screenshots
+
+**01 — Initial forwarding policy.** Both IP forwarding settings were off. The IPv4 `FORWARD` chain had a default policy of `ACCEPT`.
+
+![Initial IPv4 and IPv6 forwarding settings and iptables chain order](Step-11/01-initial-forwarding-policy.png)
+
+**02 — Firewall inspection.** Proxmox Firewall was running, both bridge filtering settings were enabled, and `nft list tables` returned no tables.
+
+![Proxmox and Tailscale chains, NAT rules and bridge filtering settings](Step-11/02-firewall-inspection.png)
+
+**03 — First default-deny configuration.** This version allowed traffic within each main bridge. I later corrected it to account for the individual VM firewall bridges in Error 07.
+
+![Original lab_isolation rules, table loader and systemd unit](Step-11/03-default-deny-configuration.png)
+
+**04 — Startup service.** The firewall loader and both forwarding commands completed successfully. The service reported `enabled` and `active (exited)`.
+
+![Successful startup of lab-firewall.service](Step-11/04-systemd-firewall-service.png)
+
+**05 — Reboot verification.** After restarting the NUC, I confirmed the service was active and the original rules had loaded. The counters showed 667 packets going from Tailscale to the USB interface and 601 packets returning.
+
+![Active service and forwarding counters after reboot](Step-11/05-reboot-verification.png)
+
+**06 — Outbound test from DC1.** The lower test shows that DC1 (`192.168.100.10`) could not connect to `1.1.1.1` on TCP port 443. The ping at the top tested a different path, from DC1 to Windows 10.
+
+![DC1 reports TcpTestSucceeded False for the external HTTPS test](Step-11/06-outbound-connectivity-test.png)
+
+## Root Cause (why this step was needed)
+
+Enabling IP forwarding would let the Proxmox host route traffic between interfaces. I found that the existing `FORWARD` chain checked `ts-forward` before `PVEFW-FORWARD` and defaulted to `ACCEPT`. I needed a rule that explicitly limited which traffic could cross interfaces.
+
+I also found `flush ruleset` in `/etc/nftables.conf`. I wanted to reload my lab rules without clearing unrelated nftables tables.
+
+## Fix Applied / Configuration Made
+
+1. **Defined the forwarding policy.** I created `/etc/lab-isolation.nft` with an `inet` table named `lab_isolation`. Its forward chain used priority `-10` and a default policy of `drop`. I added a counter to the final drop rule so I could see when traffic hit it.
+
+   | Traffic path | Action in the original chain |
+   |---|---|
+   | Within `vmbr0` or within `vmbr1` | Accept within the same bridge |
+   | `tailscale0` to `enxe6330d1b8400` | Accept and count |
+   | `enxe6330d1b8400` to `tailscale0` | Accept and count established or related traffic only |
+   | All other forwarded traffic | Count and drop |
+
+2. **Scoped reloads to the lab table.** I created `/etc/lab-firewall-loader.nft` with these three lines.
+
+   ```nft
+   add table inet lab_isolation
+   delete table inet lab_isolation
+   include "/etc/lab-isolation.nft"
+   ```
+
+3. **Made the policy persistent.** I created `/etc/systemd/system/lab-firewall.service` as a one-shot service ordered before `tailscaled.service`. It loads the rules first, then enables IPv4 and IPv6 forwarding. Its stop action disables both. I checked the loader syntax and enabled the service.
+
+   ```bash
+   nft -c -f /etc/lab-firewall-loader.nft
+   systemctl daemon-reload
+   systemctl enable --now lab-firewall.service
+   systemctl status lab-firewall.service --no-pager
+   ```
+
+4. **Verified the original policy after reboot.** I reopened the Proxmox dashboard from my MacBook and checked the service and packet counters.
+
+   ```bash
+   systemctl is-active lab-firewall.service
+   nft list table inet lab_isolation
+   ```
+
+5. **Corrected the VM traffic path.** During the Error 07 investigation, I traced a ping from DC1 to Windows 10. The packet entered and left `fwbr101i0` and hit my final drop rule. I added these two exceptions before that rule and retained the default-deny policy.
+
+   ```nft
+   iifname "fwbr101i0" oifname "fwbr101i0" counter accept
+   iifname "fwbr102i0" oifname "fwbr102i0" counter accept
+   ```
+
+   I validated and reloaded the corrected configuration.
+
+   ```bash
+   nft -c -f /etc/lab-firewall-loader.nft && nft -f /etc/lab-firewall-loader.nft
+   ```
+
+6. **Retested internal and outbound traffic.** Windows 10 logged into the domain, resolved `DC1.soclab.local`, and reached DC1 on TCP port 88. I then ran the following test on both Windows VMs.
+
+   ```powershell
+   Test-NetConnection 1.1.1.1 -Port 443
+   ```
+
+   Both returned `TcpTestSucceeded : False`. DC1 used Proxmox as its gateway. Windows 10 used DC1, which had IP routing disabled. The client result alone could therefore tell me very little about the Proxmox firewall.
+
+## Lesson Learned
+
+My first reboot test confirmed that the firewall loaded and Tailscale could forward traffic. I missed a separate requirement during that test. The Windows VMs needed to communicate through their own Proxmox firewall bridges. Tracing a packet showed me exactly where the rule failed.
+
+For future firewall changes, I’ll test a connection that should succeed alongside one that should fail. In this lab, those checks were a domain login from Windows 10 and an outbound HTTPS attempt from DC1. The outbound result covers the destination and port I tested. It leaves other paths unverified.
