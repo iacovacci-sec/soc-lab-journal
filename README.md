@@ -6,7 +6,7 @@ I document how I built a SOC lab on Proxmox, the problems I encountered, and how
 
 ### Security Exercises
 
-- [Exercise starting point – Post-Ingestion Lab Baseline and Recovery Snapshots](step-15-post-ingestion-baseline.md)
+- [Exercise 01 – Investigating Failed Windows Logins](exercise-01-investigating-failed-windows-logins.md)
 
 No security exercises have been published yet.
 
