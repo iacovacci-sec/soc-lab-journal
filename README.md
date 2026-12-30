@@ -1,12 +1,17 @@
 # SOC Lab Journal
 
-Documenting errors, fixes, and lessons learned from building a Proxmox SOC lab for cybersecurity training.
-
----
+I document how I built a SOC lab on Proxmox, the problems I encountered, and how I verified each fix.
 
 ## Table of Contents
 
+### Security Exercises
+
+- [Exercise starting point – Post-Ingestion Lab Baseline and Recovery Snapshots](step-15-post-ingestion-baseline.md)
+
+No security exercises have been published yet.
+
 ### Steps (Lab Setup & Configuration)
+
 - [Step 01 – Proxmox Install & Repo Fix](error-01-proxmox-update.md)
 - [Step 02 – Tailscale Remote Access Setup](step-02-tailscale-setup.md)
 - [Step 03 – vmbr1 Bridge for Isolated Lab Network](step-03-vmbr1-bridge.md)
@@ -17,7 +22,14 @@ Documenting errors, fixes, and lessons learned from building a Proxmox SOC lab f
 - [Step 08 – Configuring Firewalls](step-08-configuring-firewalls.md)
 - [Step 09 – Splunk Server Setup](step-09-splunk-server-setup.md)
 - [Step 10 – Splunk HTTPS & Static IP Fix](step-10-splunk-https-static-ip.md)
+- [Step 11 – Network Isolation with nftables](step-11-nftables-network-isolation.md)
+- [Step 12 – Migrating Splunk to the Lab Network](step-12-migrating-splunk-to-lab.md)
+- [Step 13 – Implementing Centralized Windows Event Log Collection with Splunk](step-13-implementing-centralized-windows-event-log-collection-with-splunk.md)
+- [Step 14 – Investigating Missing Windows Events and Correcting Clock Skew in Splunk](step-14-investigating-missing-windows-events-and-correcting-clock-skew-in-splunk.md)
+- [Step 15 – Establishing a Post-Ingestion Lab Baseline and Recovery Snapshots](step-15-post-ingestion-baseline.md)
+
 ### Errors (Troubleshooting Logs)
+
 - [Error 01 – Proxmox Package Database Update Failure](error-01-proxmox-update.md)
 - [Error 02 – VirtIO Driver Missing During Windows Server Setup](error-02-virtio-driver.md)
 - [Error 03 – VirtIO NIC Driver Missing](error-03-virtio-nic.md)
@@ -29,142 +41,113 @@ Documenting errors, fixes, and lessons learned from building a Proxmox SOC lab f
 
 ## Folder Structure
 
-soc-lab-journal/
-│── README.md  
-│── LICENSE  
-│── error-1-proxmox-update.md  
-│── error-2-virtio-driver.md  
-│── error-3-virtio-nic.md  
-│── error-4-virtio-driver-nosigned.md  
-│── error-5-dns-ipv6.md  
-│── error-6-dns-resolution.md  
-│── step-2-tailscale-setup.md  
-│── step-3-vmbr1-bridge.md  
-│── step-4-ad-ds-setup.md  
-│── step-5-win10-client-setup.md  
-│── step-6-dns-domain-join.md  
-│── step-7-ad-ds-domain-join.md  
-│── step-8-configuring-firewalls.md  
-│── step-9-splunk-server-setup.md  
-│
-├── Error-1/  
-│   ├── 01-task-fail.png  
-│   ├── 02-console-error.png  
-│   └── ...  
-│
-├── Error-2/  
-│   ├── 01-no-drives.png  
-│   ├── 02-browse-drivers.png  
-│   └── ...  
-│
-├── Error-3/  
-│   ├── 01-nic-missing.png  
-│   ├── 02-virtio-mounted.png  
-│   ├── 03-update-driver.png  
-│   ├── 04-virtio-contents.png  
-│   └── 05-driver-installed.png  
-│
-├── Error-4/  
-│   └── ...  
-│
-├── Error-5/  
-│   └── ...  
-│
-├── Error-6/  
-│   └── ...  
-│
-├── Step-2/  
-│   └── 01-tailscale-setup.png  
-│
-├── Step-3/  
-│   ├── 01-vmbr1-create.png  
-│   └── 02-vmbr1-config.png  
-│
-├── Step-4/  
-│   └── ...  
-│
-├── Step-5/  
-│   └── ...  
-│
-├── Step-6/  
-│   └── ...  
-│
-├── Step-7/  
-│   └── ...  
-│
-├── Step-8/  
-│   └── ...  
-│
-├── Step-9/  
-│   └── ...  
-│
-└── Step-X/  
-    └── 01-example.png  
+The repository root contains `README.md`, `LICENSE`, and the Markdown entries linked above. Each entry keeps its screenshots in a numbered folder.
 
----
+| Entry | Markdown file | Screenshot folder |
+| --- | --- | --- |
+| Step 01 and Error 01 | `error-01-proxmox-update.md` | `Error-1/` |
+| Steps 02–15 | `step-02-tailscale-setup.md` through `step-15-post-ingestion-baseline.md` | `Step-2/` through `Step-15/` |
+| Errors 02–06 | `error-02-virtio-driver.md` through `error-06-dns-resolution.md` | `Error-2/` through `Error-6/` |
+| Future security exercises | `exercise-01-title.md` | `Exercise-1/` |
 
 ## How to Add a New Entry
 
-1. Create a new markdown file (`step-x-title.md` or `error-x-title.md`).  
-2. Add screenshots into a folder (`Step-X/` or `Error-X/`) with numbered filenames.  
-3. Link the new markdown file in the **Table of Contents** above using a relative link:  
-   - Example: `[Step 10 – Security Onion Deploy](step-10-security-onion-deploy.md)`
+1. Create a Markdown file in the repository root using `exercise-XX-title.md`, `step-XX-title.md`, or `error-XX-title.md`.
+2. Put screenshots in the matching folder. Use numbered, descriptive filenames such as `01-proxmox-configuration-backup.png`.
+3. Copy the relevant template below and replace the placeholders. Match each image path to the filename and capitalization on disk.
+4. Add a relative link under the appropriate heading in the table of contents. When publishing the first exercise, replace the placeholder text with the exercise link.
+5. Preview the entry and check that its links and screenshots open on GitHub.
 
 ---
 
 ## Format Templates
 
+### Security Exercise Template
+
+```markdown
+# Exercise X – Title
+
+## Objective
+
+What activity did I want to detect or investigate?
+
+## Lab Setup
+
+Which hosts, log sources, and tools did I use?
+
+## Actions Taken
+
+1. **Describe the action**
+    - Explain what I did and what I expected to see.\
+      ![Describe the evidence](Exercise-X/01-example.png)
+
+## Findings
+
+Which events, timestamps, or query results supported my conclusion?
+
+## Lesson Learned
+
+What would I change in the next exercise?
+```
+
 ### Step Template
+
 ```markdown
 # Step X – Title
 
-**Context (what I was doing):**
-...
+## Context (what I was doing)
 
-**Screenshot:**
-![Alt text](Step-X/01-example.png)
+What was I setting up, and why?
 
-**Root Cause (why this step was needed):**
-...
+## Actions Taken
 
-**Fix Applied / Action Taken:**
-1. ...
-2. ...
+1. **Describe the action**
+    - Explain what I changed and how I checked it.\
+      ![Describe the result](Step-X/01-example.png)
 
-**Lesson Learned:**
-- ...
-- ...
-Error Template
-markdown
-Copy code
+## Result
+
+What did I verify, and what remains unresolved?
+
+## Lesson Learned
+
+What did I learn from this step?
+```
+
+### Error Template
+
+```markdown
 # Error X – Title
 
-**Context (what I was doing):**
-...
+## Context (what I was doing)
 
-**Error Message (short description + screenshot):**
-_One-liner here_  
-![Alt text](Error-X/01-example.png)
+What was I trying to do when the error occurred?
 
-**Root Cause:**
-...
+## Error Message
 
-**Fix Applied:**
-1. ...
-2. ...
+Include the exact message and explain its impact.
 
-**Lesson Learned:**
-- ...
-- ...
-Tips for Links & Images
-Link to files: [Link text](relative/path/to/file.md)
+![Describe the error](Error-X/01-example.png)
 
-Link to a folder view: [Open Step-4 screenshots](Step-4/)
+## Root Cause
 
-Make an image clickable (links to full-size):
-[![thumb alt](Step-4/01-nic-missing.png)](Step-4/01-nic-missing.png)
+What evidence identified the cause? If the cause is still unknown, say so.
 
-In-page anchors (GitHub auto-generates):
-Link to a heading ## Lesson Learned with #lesson-learned after the file, e.g.
-[Jump to lessons](error-3-virtio-nic.md#lesson-learned)
+## Fix Applied
 
+1. Describe the change.
+2. Explain how I verified the fix.
+
+## Lesson Learned
+
+How would I recognize or prevent this issue next time?
+```
+
+## Tips for Links & Images
+
+| Purpose | Markdown example |
+| --- | --- |
+| Link to an entry | `[Step 15](step-15-post-ingestion-baseline.md)` |
+| Open a screenshot folder | `[Step 15 screenshots](Step-15/)` |
+| Open an image at full size | `[![Storage utilization](Step-15/04-storage-utilization-verification.png)](Step-15/04-storage-utilization-verification.png)` |
+| Jump to a heading | `[Step 15 lesson](step-15-post-ingestion-baseline.md#lesson-learned)` |
