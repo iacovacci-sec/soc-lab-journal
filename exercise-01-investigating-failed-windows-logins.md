@@ -33,7 +33,7 @@ index=windows source="WinEventLog:Security"
 
 Splunk returned 264 events. DC1 contributed 137 and Windows 10 contributed 127.
 
-![Security event counts for DC1 and Windows 10](Exercise-1/01-security-log-baseline.png)
+![Security event counts for DC1 and Windows 10](Exercise-01/01-security-log-baseline.png)
 
 I added a filter for failed logons. The search returned zero matches in that window.
 
@@ -42,7 +42,7 @@ index=windows source="WinEventLog:Security" EventCode=4625
 | stats count by host
 ```
 
-![No matching 4625 events before the first test](Exercise-1/02-failed-logon-baseline.png)
+![No matching 4625 events before the first test](Exercise-01/02-failed-logon-baseline.png)
 
 I checked whether Splunk was extracting the field I had just filtered on.
 
@@ -54,17 +54,17 @@ index=windows source="WinEventLog:Security"
 
 The rolling 15-minute window had moved. This sample contained 560 events grouped into 11 event codes, including 70 successful logons (4624). The counts accounted for all 560 events.
 
-![EventCode distribution in the second sample](Exercise-1/03-eventcode-extraction-verification.png)
+![EventCode distribution in the second sample](Exercise-01/03-eventcode-extraction-verification.png)
 
 On Windows 10, I ran `auditpol /get /subcategory:"Logon"` and confirmed that the client audited both successful and failed logons.
 
-![Windows client Logon policy showing Success and Failure](Exercise-1/04-windows-logon-audit-policy.png)
+![Windows client Logon policy showing Success and Failure](Exercise-01/04-windows-logon-audit-policy.png)
 
 ### 2. Investigated the first failure on Windows 10
 
 I entered an incorrect password once for my lab account at the Windows sign-in screen. Windows rejected the attempt.
 
-![Windows rejecting the test password with the display name masked](Exercise-1/05-controlled-failed-logon.png)
+![Windows rejecting the test password with the display name masked](Exercise-01/05-controlled-failed-logon.png)
 
 I removed the aggregation so I could inspect the individual record.
 
@@ -74,15 +74,15 @@ index=windows source="WinEventLog:Security" EventCode=4625
 
 Splunk returned one event from Windows 10 at **20:08:56.826**.
 
-![Single 4625 event on the Windows client](Exercise-1/06-splunk-failed-logon-detection.png)
+![Single 4625 event on the Windows client](Exercise-01/06-splunk-failed-logon-detection.png)
 
 I found two account names in the expanded record. The **Subject** identified the workstation’s machine account. **Account For Which Logon Failed** identified the user, `SOCLAB\moevacci`. The general status `0xC000006D` left the cause open, while the substatus `0xC000006A` pointed to an incorrect password.
 
-![Failed account, interactive logon type, status and bad-password substatus](Exercise-1/07-failed-logon-event-analysis.png)
+![Failed account, interactive logon type, status and bad-password substatus](Exercise-01/07-failed-logon-event-analysis.png)
 
 Logon Type `2`, the `User32` logon process, and the loopback address `127.0.0.1` supported a local interactive sign-in. The authentication package was `Negotiate`. I could not determine from that field alone whether Windows had used Kerberos or NTLM.
 
-![Loopback address, User32 logon process and Negotiate authentication package](Exercise-1/08-network-authentication-details.png)
+![Loopback address, User32 logon process and Negotiate authentication package](Exercise-01/08-network-authentication-details.png)
 
 ### 3. Investigated the missing domain controller evidence
 
@@ -97,7 +97,7 @@ index=windows host=DC1 source="WinEventLog:Security"
 
 The search returned no matches. Since DC1 had already contributed other Security events, I checked what it was configured to record.
 
-![DC1 search returning no 4771 or 4776 events during the first test window](Exercise-1/09-domain-controller-correlation-search.png)
+![DC1 search returning no 4771 or 4776 events during the first test window](Exercise-01/09-domain-controller-correlation-search.png)
 
 I ran these checks in an elevated PowerShell session on DC1.
 
@@ -108,7 +108,7 @@ auditpol /get /subcategory:"Credential Validation"
 
 Both subcategories showed **Success** only. That left a gap in failure auditing and limited what I could establish about the first attempt.
 
-![DC1 auditing successful Kerberos authentication and credential validation only](Exercise-1/10-domain-controller-audit-policy-before.png)
+![DC1 auditing successful Kerberos authentication and credential validation only](Exercise-01/10-domain-controller-audit-policy-before.png)
 
 ### 4. Enabled failure auditing and repeated the test
 
@@ -121,11 +121,11 @@ auditpol /set /subcategory:"Credential Validation" /success:enable /failure:enab
 
 I repeated both policy checks. Each returned **Success and Failure**.
 
-![DC1 confirming both updated audit settings](Exercise-1/11-domain-controller-audit-policy-after.png)
+![DC1 confirming both updated audit settings](Exercise-01/11-domain-controller-audit-policy-after.png)
 
 The policy change could not recreate the missing record. I made a second controlled sign-in attempt with an incorrect password on Windows 10. This time, my DC1 search returned Event 4771 for `moevacci` at **20:31:06.274**.
 
-![Kerberos pre-authentication failure recorded by DC1 after the change](Exercise-1/12-kerberos-failure-detection.png)
+![Kerberos pre-authentication failure recorded by DC1 after the change](Exercise-01/12-kerberos-failure-detection.png)
 
 ### 5. Correlated the second attempt across both hosts
 
@@ -145,7 +145,7 @@ index=windows source="WinEventLog:Security"
 
 The two timestamps differed by 30 milliseconds. I checked the account and source address before treating the records as evidence of a single attempt.
 
-![Splunk showing both records for the same user 30 milliseconds apart](Exercise-1/13-cross-host-event-correlation.png)
+![Splunk showing both records for the same user 30 milliseconds apart](Exercise-01/13-cross-host-event-correlation.png)
 
 I opened the DC1 record to identify the requesting machine.
 
@@ -155,11 +155,11 @@ index=windows host=DC1 source="WinEventLog:Security" EventCode=4771
 
 DC1 recorded `::ffff:192.168.100.11`, the IPv4-mapped IPv6 representation of the Windows client’s address. The service name `krbtgt/SOCLAB` identified a request for a Kerberos ticket-granting ticket in the lab domain.
 
-![DC1 event showing the account, Kerberos service and requesting client address](Exercise-1/14-kerberos-event-analysis.png)
+![DC1 event showing the account, Kerberos service and requesting client address](Exercise-01/14-kerberos-event-analysis.png)
 
 Failure code `0x18` indicated invalid pre-authentication information. Pre-authentication type `2` indicated an encrypted timestamp, commonly used with password authentication. Together, these findings were consistent with an incorrect password.
 
-![Kerberos failure code 0x18 and pre-authentication type 2](Exercise-1/15-kerberos-failure-code.png)
+![Kerberos failure code 0x18 and pre-authentication type 2](Exercise-01/15-kerberos-failure-code.png)
 
 ## Findings
 
