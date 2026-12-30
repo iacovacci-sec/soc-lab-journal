@@ -8,7 +8,6 @@ I document how I built a SOC lab on Proxmox, the problems I encountered, and how
 
 - [Exercise 01 – Investigating Failed Windows Logins](exercise-01-investigating-failed-windows-logins.md)
 
-No security exercises have been published yet.
 
 ### Steps (Lab Setup & Configuration)
 
