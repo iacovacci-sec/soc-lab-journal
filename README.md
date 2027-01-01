@@ -28,6 +28,7 @@ I document how I built a SOC lab on Proxmox, the problems I encountered, and how
 - [Step 15 – Establishing a Post-Ingestion Lab Baseline and Recovery Snapshots](step-15-post-ingestion-baseline.md)
 - [Step 16 – Establishing a Cryptographic Security Baseline](step-16-cryptographic-security-baseline.md)
 - [Step 17 – Assessing Splunk Upgrade Compatibility](step-17-splunk-upgrade-compatibility.md)
+- [Step 18 – Implementing a Pre-Upgrade Disaster Recovery Strategy](step-18-pre-upgrade-disaster-recovery.md)
 
 ### Errors (Troubleshooting Logs)
 
