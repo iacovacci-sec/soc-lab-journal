@@ -72,7 +72,7 @@ SSL routines:ssl3_read_bytes:tlsv1 alert protocol version
 SSL alert number 70
 ```
 
-![Initial TLS 1.2 baseline and protocol version failure](Error-9/01-tls-protocol-version-failure.png)
+![Initial TLS 1.2 baseline and protocol version failure](Error-09/01-tls-protocol-version-failure.png)
 
 The original Splunk Web deployment did not accept the requested TLS 1.3 connection.
 
