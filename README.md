@@ -93,6 +93,7 @@ This section highlights the security controls I implemented, the risks they addr
 - [System Baselines and Recovery Snapshots](step-15-post-ingestion-baseline.md)
 - [Upgrade Compatibility and Dependency Assessment](step-17-splunk-upgrade-compatibility.md)
 - [Pre-Upgrade Disaster Recovery Strategy](step-18-pre-upgrade-disaster-recovery.md)
+
 ### Steps (Lab Setup & Configuration)
 
 - [Step 01 – Proxmox Install & Repo Fix](error-01-proxmox-update.md)
@@ -122,6 +123,7 @@ This section highlights the security controls I implemented, the risks they addr
 - [Step 25 – Deploying Custom TLS Certificates to Splunk Web](step-25-splunk-custom-tls-certificates.md)
 - [Step 26 – Post-Quantum Browser Validation](step-26-post-quantum-browser-validation.md)
 - [Step 27 – Post-Upgrade SIEM Validation](step-27-post-upgrade-siem-validation.md)
+
 ### Errors (Troubleshooting Logs)
 
 - [Error 01 – Proxmox Package Database Update Failure](error-01-proxmox-update.md)
