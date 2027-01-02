@@ -32,7 +32,7 @@ I document how I built a SOC lab on Proxmox, the problems I encountered, and how
 - [Step 19 – Secure Software Acquisition and Integrity Verification](step-19-software-integrity-verification.md)
 - [Step 20 – Implementing Least Privilege and Native systemd Management](step-20-splunk-least-privilege-systemd.md)
 - [Step 21 – Splunk Enterprise Upgrade](step-21-splunk-enterprise-upgrade.md)
-- - [Step 22 – Post-Quantum Compatibility Assessment](step-22-post-quantum-compatibility-assessment.md)
+- [Step 22 – Post-Quantum Compatibility Assessment](step-22-post-quantum-compatibility-assessment.md)
 ### Errors (Troubleshooting Logs)
 
 - [Error 01 – Proxmox Package Database Update Failure](error-01-proxmox-update.md)
