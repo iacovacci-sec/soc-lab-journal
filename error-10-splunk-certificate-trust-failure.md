@@ -35,7 +35,7 @@ Verification error: unable to verify the first certificate
 
 The initial connection successfully negotiated TLS 1.2.
 
-![Initial TLS certificate verification failure](Error-9/01-tls-protocol-version-failure.png)
+![Initial TLS certificate verification failure](Error-09/01-tls-protocol-version-failure.png)
 
 After upgrading Splunk and enabling hybrid post-quantum key exchange, I repeated the connection test.
 
