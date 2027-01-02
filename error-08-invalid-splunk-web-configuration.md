@@ -44,7 +44,7 @@ Invalid key in stanza [settings] in /opt/splunk/etc/system/local/web.conf,
 line 4: serverName (value: 0.0.0.0).
 ```
 
-![Invalid configuration diagnosis](Error-8/02-invalid-directive-investigation.png)
+![Invalid configuration diagnosis](Error-08/02-invalid-directive-investigation.png)
 
 The following unsupported configuration entry was present in `web.conf`.
 
