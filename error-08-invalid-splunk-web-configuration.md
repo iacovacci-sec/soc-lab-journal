@@ -102,7 +102,7 @@ The warning originated from the existing Splunk Web configuration and was discov
    httpport = 8000
    ```
 
-   ![Corrected Splunk Web configuration and validation](Error-8/03-web-configuration-remediation.png)
+   ![Corrected Splunk Web configuration and validation](Error-08/03-web-configuration-remdiation.png)
 
 ## Result
 
