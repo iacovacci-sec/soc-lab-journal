@@ -40,6 +40,8 @@ I document how I built a SOC lab on Proxmox, the problems I encountered, and how
 - [Error 04 – VirtIO Driver “No Signed Device Drivers” During Windows 10 Client Setup](error-04-virtio-driver-nosigned.md)
 - [Error 05 – DNS Resolution Fails with IPv6 (nslookup Timeout)](error-05-dns-ipv6.md)
 - [Error 06 – DNS Resolution Failure](error-06-dns-resolution.md)
+- [Error 07 - Windows 10 Domain Login Failure After Applying nftables Rules](error-07-nftables-domain-login-failure.md)
+- [Error 08 – Invalid Splunk Web Configuration Directive](error-08-invalid-splunk-web-configuration.md)
 
 ---
 
