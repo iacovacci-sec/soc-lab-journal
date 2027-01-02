@@ -44,7 +44,7 @@ Invalid key in stanza [settings] in /opt/splunk/etc/system/local/web.conf,
 line 4: serverName (value: 0.0.0.0).
 ```
 
-![Invalid configuration diagnosis](Error-8/02-invalid-configuration-diagnosis.png)
+![Invalid configuration diagnosis](Error-8/02-invalid-directive-investigation.png)
 
 The following unsupported configuration entry was present in `web.conf`.
 
@@ -102,7 +102,7 @@ The warning originated from the existing Splunk Web configuration and was discov
    httpport = 8000
    ```
 
-   ![Corrected Splunk Web configuration and validation](Error-8/03-configuration-fix-validation.png)
+   ![Corrected Splunk Web configuration and validation](Error-8/03-web-configuration-remediation.png)
 
 ## Result
 
