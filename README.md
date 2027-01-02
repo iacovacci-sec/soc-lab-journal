@@ -1,6 +1,22 @@
 # SOC Lab Journal
 
-I document how I built a SOC lab on Proxmox, the problems I encountered, and how I verified each fix.
+A hands-on cybersecurity home lab built on Proxmox VE to develop practical skills in security operations, threat detection, incident investigation, infrastructure hardening, and security engineering.
+
+I document the design decisions, implementation procedures, technical failures, remediation strategies, and validation results throughout the development of this environment.
+
+## Technologies
+
+| Category | Technologies |
+| --- | --- |
+| Virtualization | Proxmox VE |
+| SIEM | Splunk Enterprise |
+| Operating Systems | Windows Server 2019, Windows 10, Ubuntu Server, Debian |
+| Identity Management | Active Directory Domain Services, DNS |
+| Network Security | nftables, UFW, Tailscale, SSH |
+| Cryptography | OpenSSL, TLS 1.3, X.509, Private PKI |
+| Post-Quantum Cryptography | X25519MLKEM768 Hybrid Key Exchange |
+| Security Monitoring | Windows Event Logs, Splunk Universal Forwarder, SPL |
+| Recovery | Proxmox Snapshots, Configuration Backups, KV Store Backups |
 
 ## Table of Contents
 
@@ -8,7 +24,44 @@ I document how I built a SOC lab on Proxmox, the problems I encountered, and how
 
 - [Exercise 01 – Investigating Failed Windows Logins](exercise-01-investigating-failed-windows-logins.md)
 
+### Security Architecture & Hardening
 
+This section highlights the security controls I implemented, the risks they address, and how I validated their effectiveness throughout the development of my SOC lab.
+
+#### Network Security
+
+- [Secure Remote Access with Tailscale](step-02-tailscale-setup.md)
+- [Network Segmentation Using an Isolated Virtual Bridge](step-03-vmbr1-bridge.md)
+- [Host-Based Firewall Configuration](step-08-configuring-firewalls.md)
+- [Network Isolation and Traffic Filtering with nftables](step-11-nftables-network-isolation.md)
+- [SIEM Migration to an Isolated Lab Network](step-12-migrating-splunk-to-lab.md)
+
+#### System Hardening & Access Control
+
+- [Secure Software Acquisition and Integrity Verification](step-19-software-integrity-verification.md)
+- [Least Privilege and Non-Root Service Execution](step-20-splunk-least-privilege-systemd.md)
+- [Splunk Enterprise Security Upgrade](step-21-splunk-enterprise-upgrade.md)
+
+#### Cryptography & Public Key Infrastructure (PKI)
+
+- [Cryptographic Security Baseline](step-16-cryptographic-security-baseline.md)
+- [Post-Quantum Cryptography Compatibility Assessment](step-22-post-quantum-compatibility-assessment.md)
+- [Hybrid Post-Quantum TLS 1.3 Implementation](step-23-hybrid-post-quantum-tls.md)
+- [Private Certificate Authority and PKI Deployment](step-24-private-pki-deployment.md)
+- [Custom TLS Certificate Deployment](step-25-splunk-custom-tls-certificates.md)
+- [Browser-Based Hybrid Post-Quantum TLS Validation](step-26-post-quantum-browser-validation.md)
+
+#### Security Monitoring & Log Integrity
+
+- [Centralized Windows Event Log Collection](step-13-implementing-centralized-windows-event-log-collection-with-splunk.md)
+- [Timestamp Accuracy and Clock Skew Remediation](step-14-investigating-missing-windows-events-and-correcting-clock-skew-in-splunk.md)
+- [Post-Upgrade SIEM and Log Ingestion Validation](step-27-post-upgrade-siem-validation.md)
+
+#### Disaster Recovery & Change Management
+
+- [System Baselines and Recovery Snapshots](step-15-post-ingestion-baseline.md)
+- [Upgrade Compatibility and Dependency Assessment](step-17-splunk-upgrade-compatibility.md)
+- [Pre-Upgrade Disaster Recovery Strategy](step-18-pre-upgrade-disaster-recovery.md)
 ### Steps (Lab Setup & Configuration)
 
 - [Step 01 – Proxmox Install & Repo Fix](error-01-proxmox-update.md)
