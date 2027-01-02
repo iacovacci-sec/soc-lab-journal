@@ -139,113 +139,32 @@ This section highlights the security controls I implemented, the risks they addr
 
 ## Folder Structure
 
-The repository root contains `README.md`, `LICENSE`, and the Markdown entries linked above. Each entry keeps its screenshots in a numbered folder.
+The repository contains chronological implementation guides, troubleshooting documentation, security exercises, and supporting screenshot evidence.
 
-| Entry | Markdown file | Screenshot folder |
+| Category | Markdown Naming Convention | Screenshot Directory |
 | --- | --- | --- |
-| Step 01 and Error 01 | `error-01-proxmox-update.md` | `Error-1/` |
-| Steps 02–15 | `step-02-tailscale-setup.md` through `step-15-post-ingestion-baseline.md` | `Step-2/` through `Step-15/` |
-| Errors 02–06 | `error-02-virtio-driver.md` through `error-06-dns-resolution.md` | `Error-2/` through `Error-6/` |
-| Future security exercises | `exercise-01-title.md` | `Exercise-1/` |
+| Security Exercises | `exercise-XX-title.md` | `Exercise-X/` |
+| Lab Implementation | `step-XX-title.md` | `Step-X/` |
+| Troubleshooting | `error-XX-title.md` | `Error-X/` |
 
-## How to Add a New Entry
+Step 01 and Error 01 share the original Proxmox installation troubleshooting entry.
 
-1. Create a Markdown file in the repository root using `exercise-XX-title.md`, `step-XX-title.md`, or `error-XX-title.md`.
-2. Put screenshots in the matching folder. Use numbered, descriptive filenames such as `01-proxmox-configuration-backup.png`.
-3. Copy the relevant template below and replace the placeholders. Match each image path to the filename and capitalization on disk.
-4. Add a relative link under the appropriate heading in the table of contents. When publishing the first exercise, replace the placeholder text with the exercise link.
-5. Preview the entry and check that its links and screenshots open on GitHub.
+Screenshots are organized using numbered, descriptive filenames and may be referenced across multiple entries when documenting related configurations or troubleshooting procedures.
+
+## Documentation Methodology
+
+Each implementation guide documents the objective, configuration process, validation results, and lessons learned.
+
+Each troubleshooting entry documents the observed error, root cause, remediation process, and supporting evidence.
+
+Each security exercise documents the investigative objective, methodology, collected evidence, findings, and lessons learned.
+
+## Disclaimer
+
+All activities documented in this repository were performed within a personally owned cybersecurity lab environment for educational purposes.
+
+Sensitive information, credentials, and personal identifiers are redacted before publication.
 
 ---
 
-## Format Templates
-
-### Security Exercise Template
-
-```markdown
-# Exercise X – Title
-
-## Objective
-
-What activity did I want to detect or investigate?
-
-## Lab Setup
-
-Which hosts, log sources, and tools did I use?
-
-## Actions Taken
-
-1. **Describe the action**
-    - Explain what I did and what I expected to see.\
-      ![Describe the evidence](Exercise-X/01-example.png)
-
-## Findings
-
-Which events, timestamps, or query results supported my conclusion?
-
-## Lesson Learned
-
-What would I change in the next exercise?
-```
-
-### Step Template
-
-```markdown
-# Step X – Title
-
-## Context (what I was doing)
-
-What was I setting up, and why?
-
-## Actions Taken
-
-1. **Describe the action**
-    - Explain what I changed and how I checked it.\
-      ![Describe the result](Step-X/01-example.png)
-
-## Result
-
-What did I verify, and what remains unresolved?
-
-## Lesson Learned
-
-What did I learn from this step?
-```
-
-### Error Template
-
-```markdown
-# Error X – Title
-
-## Context (what I was doing)
-
-What was I trying to do when the error occurred?
-
-## Error Message
-
-Include the exact message and explain its impact.
-
-![Describe the error](Error-X/01-example.png)
-
-## Root Cause
-
-What evidence identified the cause? If the cause is still unknown, say so.
-
-## Fix Applied
-
-1. Describe the change.
-2. Explain how I verified the fix.
-
-## Lesson Learned
-
-How would I recognize or prevent this issue next time?
-```
-
-## Tips for Links & Images
-
-| Purpose | Markdown example |
-| --- | --- |
-| Link to an entry | `[Step 15](step-15-post-ingestion-baseline.md)` |
-| Open a screenshot folder | `[Step 15 screenshots](Step-15/)` |
-| Open an image at full size | `[![Storage utilization](Step-15/04-storage-utilization-verification.png)](Step-15/04-storage-utilization-verification.png)` |
-| Jump to a heading | `[Step 15 lesson](step-15-post-ingestion-baseline.md#lesson-learned)` |
+**Project Status:** Active Development
