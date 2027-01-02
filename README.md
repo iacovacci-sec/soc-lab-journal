@@ -48,6 +48,7 @@ I document how I built a SOC lab on Proxmox, the problems I encountered, and how
 - [Error 06 – DNS Resolution Failure](error-06-dns-resolution.md)
 - [Error 07 - Windows 10 Domain Login Failure After Applying nftables Rules](error-07-nftables-domain-login-failure.md)
 - [Error 08 – Invalid Splunk Web Configuration Directive](error-08-invalid-splunk-web-configuration.md)
+- [Error 09 – Post-Quantum TLS Handshake Failure](error-09-post-quantum-tls-handshake-failure.md)
 
 ---
 
