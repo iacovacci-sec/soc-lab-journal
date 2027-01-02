@@ -3,6 +3,32 @@
 A hands-on cybersecurity home lab built on Proxmox VE to develop practical skills in security operations, threat detection, incident investigation, infrastructure hardening, and security engineering.
 
 I document the design decisions, implementation procedures, technical failures, remediation strategies, and validation results throughout the development of this environment.
+## Lab Architecture
+
+The lab runs on an Intel NUC 12 Pro using Proxmox VE as the virtualization platform. Virtual machines operate within a segmented lab network, with remote administrative access provided through Tailscale and SSH.
+
+| VM ID | System | Role |
+| --- | --- | --- |
+| 101 | Windows Server 2019 | Active Directory Domain Controller and DNS |
+| 102 | Windows 10 | Domain-Joined Workstation |
+| 103 | Security Onion | Network Security Monitoring (Planned) |
+| 104 | Ubuntu Server | Splunk Enterprise SIEM |
+
+### Network Configuration
+
+| Component | Configuration |
+| --- | --- |
+| Virtualization Platform | Proxmox VE |
+| Lab Network | 192.168.100.0/24 |
+| Isolated Bridge | vmbr1 |
+| Active Directory Domain | soclabs.local |
+| Domain Controller | 192.168.100.10 |
+| Windows Workstation | 192.168.100.11 |
+| Splunk Server | 192.168.100.12 |
+| Remote Access | Tailscale and SSH |
+| Network Filtering | nftables and UFW |
+| Splunk Web | HTTPS / TCP 8000 |
+| Log Ingestion | TCP 9997 |
 
 ## Technologies
 
