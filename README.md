@@ -45,6 +45,11 @@ The lab runs on an Intel NUC 12 Pro using Proxmox VE as the virtualization platf
 | Recovery | Proxmox Snapshots, Configuration Backups, KV Store Backups |
 
 ## Table of Contents
+- [Security Exercises](#security-exercises)
+- [Security Architecture & Hardening](#security-architecture--hardening)
+- [Lab Setup & Configuration](#steps-lab-setup--configuration)
+- [Troubleshooting Logs](#errors-troubleshooting-logs)
+- [Folder Structure](#folder-structure)
 
 ### Security Exercises
 
